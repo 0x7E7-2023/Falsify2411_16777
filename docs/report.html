@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Source of the PDF attached to each release. Build it with
+     chrome --headless --no-pdf-header-footer --print-to-pdf=report.pdf docs/report.html -->
+<head>
+<meta charset="utf-8">
+<title>Ten refuted statements in arXiv:2411.16777v4</title>
+<style>
+@page { size: A4; margin: 20mm 20mm 18mm; }
+body { font: 10.4pt/1.42 Cambria, "Times New Roman", serif; color: #111; max-width: 170mm; margin: 0 auto; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 2mm; }
+h2 { font-size: 12.5pt; margin: 6mm 0 1.5mm; break-after: avoid; }
+h3 { font-size: 10.8pt; margin: 4.2mm 0 .8mm; break-after: avoid; }
+p { margin: 0 0 1.4mm; }
+.meta { color: #444; font-size: 9.6pt; }
+.entry { break-inside: avoid; }
+.eq { text-align: center; margin: 1.2mm 0 1.6mm; }
+.lean { font: 8.2pt/1.4 Consolas, monospace; color: #333; text-align: left; }
+.lean::before { content: "Lean: "; font: italic 9pt Cambria, serif; }
+sub, sup { line-height: 0; font-size: 72%; }
+table { border-collapse: collapse; width: 100%; font-size: 9.6pt; margin: 1.5mm 0; }
+th, td { text-align: left; vertical-align: top; padding: .9mm 2mm; border-bottom: .3pt solid #999; }
+th { border-top: .8pt solid #111; border-bottom: .6pt solid #111; }
+tr:last-child td { border-bottom: .8pt solid #111; }
+code { font: 8.8pt Consolas, monospace; }
+a { color: #0b4a8f; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>Ten refuted statements in arXiv:2411.16777v4</h1>
+<p class="meta">Falsify2411_16777 Contributors. Version 1.1.1, 25 December 2026.<br>
+<a href="https://github.com/0x7E7-2023/Falsify2411_16777">https://github.com/0x7E7-2023/Falsify2411_16777</a></p>
+
+<h2>Subject</h2>
+<p>Zhidong Zhang, <i>Equivalence between the zero distributions of the Riemann zeta function and a two-dimensional Ising model with randomly distributed competing interactions</i>, arXiv:2411.16777v4, <i>Phys. Lett. A</i> <b>591</b> (2026) 131910. Page and equation numbers below are those of the 46-page arXiv PDF, v4.</p>
+<p>The paper states five theorems about an Ising model with one ferromagnetic and one random direction, and concludes that no nontrivial zero of ζ lies off the critical line. This note lists ten statements used in those proofs that are false or do not follow, each with a short argument that can be checked by hand. Each refutation has also been checked in Lean 4, and the names of the theorems are given.</p>
+
+<table>
+<tr><th style="width:24%">Theorem of the paper</th><th>Steps refuted here</th></tr>
+<tr><td>1, equivalence</td><td>1: unitarity of the rotation matrices</td></tr>
+<tr><td>2, real eigenvalues</td><td>2, 3: self-adjointness and real γ. 10: the step from real eigenvalues to a single critical line</td></tr>
+<tr><td>3, eigenvectors</td><td>5: the eigenvectors. 6: the only equation that links them to ζ</td></tr>
+<tr><td>4, unit circle</td><td>4, 7, 8, 9: the averaged partition function and the position of its zeros</td></tr>
+<tr><td>5, spectrum</td><td>10 again. The proof combines Theorems 2 and 4</td></tr>
+</table>
+
+<h2>The statements</h2>
+
+<div class="entry">
+<h3>1. The rotation matrices are unitary (p. 25, Eqs. (28)–(30))</h3>
+<p>The 2×2 block of Eq. (28) is <i>B</i> = [[<i>c</i>, i<i>s</i>], [−i<i>s</i>, <i>c</i>]] with <i>c</i>² − <i>s</i>² = 1. Then <i>B</i><sup>T</sup><i>B</i> = <i>I</i>, so <i>B</i> is complex orthogonal, but (<i>B</i><sup>†</sup><i>B</i>)<sub>00</sub> = <i>c</i>² + <i>s</i>² = 1 + 2<i>s</i>², which is not 1 unless <i>s</i> = 0. The matrix of Eq. (29) and the product <i>R</i><sub>1</sub><i>R</i><sub>2</sub><i>R</i><sub>1</sub> fail in the same way for <i>n</i> = 2.</p>
+<p class="lean">eq28_not_unitary, eq28_is_complex_orthogonal, eq29_not_unitary, eq30_sym_R0_not_unitary_at_real_T</p>
+</div>
+
+<div class="entry">
+<h3>2. The transfer matrix V is self-adjoint (p. 28, Eqs. (23), (24))</h3>
+<p>P. 22 defines <i>V</i> = <i>V</i><sub>2</sub><i>V</i><sub>1</sub>. Take <i>n</i> = 2, <i>c</i><sub>1</sub> = cosh <i>K</i><sub>1</sub>*, <i>s</i><sub>1</sub> = sinh <i>K</i><sub>1</sub>* and <i>s</i><sub>2</sub> = sinh of the sum of the two bonds. All entries are real, and <i>V</i><sub>01</sub> − <i>V</i><sub>10</sub> = 2<i>c</i><sub>1</sub><i>s</i><sub>1</sub><i>s</i><sub>2</sub> ≠ 0. Keeping or dropping the operator <i>U</i> of Eq. (23) gives the same difference.</p>
+<p class="lean">transfer_V_not_hermitian, transfer_V_eq23_not_hermitian</p>
+</div>
+
+<div class="entry">
+<h3>3. R<sub>0</sub><sup>−</sup> is self-adjoint and all γ<sub>2j</sub> are real (p. 28, Eqs. (30), (31), (34))</h3>
+<p>P. 26 requires a complex temperature. Take <i>K</i><sub>1</sub> = <i>K</i><sub>2</sub> = <i>K</i> with e<sup>2<i>K</i></sup> = 2 + 2i. By the duality of Eq. (25), sinh 2<i>K</i>* sinh 2<i>K</i> = 1 and</p>
+<p class="eq">cosh 2<i>K</i>* cosh 2<i>K</i> = cosh² 2<i>K</i> / sinh 2<i>K</i>, with imaginary part 297/520.</p>
+<p>This number is a diagonal entry of <i>R</i><sub>0</sub><sup>−</sup>, so the matrix is not Hermitian. The right side of Eq. (34) is the same number minus cos ω, so cosh γ is not real for any ω, and neither is γ.</p>
+<p class="lean">eq31_sym_R0_not_hermitian_at_complex_T, complex_temp_nonreal_cosh_gamma</p>
+</div>
+
+<div class="entry">
+<h3>4. Averaging ln Z replaces the random bond by its mean (p. 28, 31–32, Eq. (40))</h3>
+<p>On any finite graph write <i>Z</i>(<i>J</i><sub>0</sub> ± δ) = Σ<sub>σ</sub> <i>w</i><sub>σ</sub> <i>a</i><sub>σ</sub><sup>±1</sup>, where <i>w</i><sub>σ</sub> &gt; 0 is the weight at the mean bonds and <i>a</i><sub>σ</sub> &gt; 0 is the factor due to δ. The Cauchy–Schwarz inequality gives</p>
+<p class="eq"><i>Z</i>(<i>J</i><sub>0</sub> + δ) <i>Z</i>(<i>J</i><sub>0</sub> − δ) &gt; <i>Z</i>(<i>J</i><sub>0</sub>)²</p>
+<p>unless <i>a</i><sub>σ</sub> is the same for all σ. Take logarithms and average over the pairs ±δ: E[ln <i>Z</i>] &gt; ln <i>Z</i>(<i>J</i><sub>0</sub>) for every non-degenerate distribution symmetric about its mean. The Gaussian of p. 16 is one. So Eq. (40) with the mean bond <i>K</i><sub>0</sub> is not the averaged partition function, at any real temperature.</p>
+<p class="lean">disorder_avg_gt_mean_bond, disorder_avg_ne_mean_bond_2x2, disorder_avg_ne_mean_bond_2x2_mixed_sign, inhomogeneous_exact_mean_breaks_eq34_and_eq35</p>
+</div>
+
+<div class="entry">
+<h3>5. Eqs. (35), (36) are the eigenvectors of R<sub>0</sub><sup>−</sup> (p. 29–30)</h3>
+<p>Both vectors have cells η<sup><i>j</i></sup>(<i>a</i>, <i>b</i>) with η<sup><i>n</i></sup> = 1. If such a vector were an eigenvector of <i>R</i><sub>1</sub><i>R</i><sub>2</sub><i>R</i><sub>1</sub>, every bond block of <i>R</i><sub>2</sub> would send the same nonzero pair to the same output, up to a common phase. For two real bonds <i>k</i> ≠ <i>l</i> the difference of the blocks has determinant −4 sinh²(<i>k</i> − <i>l</i>) ≠ 0, which is impossible. This holds for every <i>n</i> and every complex <i>K</i><sub>1</sub>*, with one bond per cell as in the random layered models that p. 16 identifies with this one.</p>
+<p class="lean">no_bloch_eigenvector_of_unequal_bonds, no_eq35_eq36_eigenvector_n2</p>
+</div>
+
+<div class="entry">
+<h3>6. Eqs. (38), (39) relate the eigenvalues to ζ (p. 30–31)</h3>
+<p>Eq. (38) sets ζ(½ − i<i>E</i>) equal to a single exponential. An exponential is never zero, so ζ would have no zero on the critical line. Hardy's theorem, which p. 36 quotes, says that it has infinitely many. At each of them the logarithm in Eq. (39) is undefined.</p>
+<p class="lean">eq38_contradicts_any_zero, eq39_undefined_at_zero</p>
+</div>
+
+<div class="entry">
+<h3>7. For K<sub>1</sub> = K<sub>0</sub> all zeros lie on the circle of Eq. (41) (p. 33)</h3>
+<p>With <i>v</i> = tanh <i>K</i> the circle is |<i>v</i> + 1|² = 2. For every complex <i>v</i>,</p>
+<p class="eq">(|<i>v</i> + 1|² − 2)(|<i>v</i> − 1|² − 2) = |1 − <i>v</i>²|² − |2<i>v</i>|²,</p>
+<p>so the locus |sinh 2<i>K</i>| = 1 of this one ferromagnetic model is two circles. For example <i>v</i> = 2 + i gives sinh 2<i>K</i> = (−4 + 3i)/5 and cosh 2<i>K</i> = (−6 + 2i)/5. The integrand of Eq. (42) vanishes there at cos ω<sub>1</sub> = cos ω′ = −4/5, while |<i>v</i> + 1|² = 10.</p>
+<p class="lean">fisher_two_circle_identity, fisher_locus_iff_two_circles, eq41_circle_misses_fisher_point</p>
+</div>
+
+<div class="entry">
+<h3>8. For K<sub>1</sub> ≠ K<sub>0</sub> all zeros lie on a circle (p. 33)</h3>
+<p>Take <i>K</i><sub>1</sub> = 2<i>K</i>, <i>K</i><sub>0</sub> = <i>K</i>, <i>w</i> = e<sup>−<i>K</i></sup>. The plane named in the paper is <i>X</i> = e<sup>−<i>K</i><sub>1</sub>−<i>K</i><sub>0</sub></sup> = <i>w</i>³. The integrand of Eq. (42) vanishes at <i>w</i> = <i>r</i>(1 + i) for <i>r</i> = 3/5, 2/3, 3/4 and at <i>w</i> = ¾(1 − i), each time with cos ω<sub>1</sub> = 0 and a rational cos ω′ in [−1, 1]. The first three images <i>X</i> = 2<i>r</i>³(−1 + i) are distinct points of one straight line, so no circle contains them, and the fourth is not on that line. A Möbius map carries this over to <i>v</i> = (1 − <i>X</i>)/(1 + <i>X</i>).</p>
+<p>The same happens for the partition function of an actual lattice, 2 × 2 spins with Brascamp–Kunz boundary. With <i>t</i> = e<sup>−4<i>K</i></sup>,</p>
+<p class="eq"><i>w</i><sup>12</sup><i>Z</i> = (<i>t</i>³ + 2<i>t</i>² + 1)(<i>t</i>³ + 2<i>t</i> + 1).</p>
+<p>It is the product of two factors of Eq. (42), and its zeros are on no common circle or line in the <i>X</i> plane.</p>
+<p class="lean">anisotropic_onsager_zeros_not_on_any_circle, anisotropic_onsager_zeros_not_on_any_circle_or_line, onsagerF_eq_integrand, bk_poly, bk_poly_eq_onsager_factors, bk_zeros_not_on_any_circle_or_line</p>
+</div>
+
+<div class="entry">
+<h3>9. The circle does not depend on lattice size or periodicity (p. 35)</h3>
+<p>For the isotropic ferromagnetic 3×3 torus, summing the 512 configurations with <i>q</i> = e<sup>−2<i>K</i></sup> gives</p>
+<p class="eq">102<i>q</i><sup>12</sup> + 144<i>q</i><sup>10</sup> + 198<i>q</i><sup>8</sup> + 48<i>q</i><sup>6</sup> + 18<i>q</i><sup>4</sup> + 2.</p>
+<p>No zero of it satisfies |sinh 2<i>K</i>| = 1, so none is on the circle of Eq. (41). For the 2×2 torus with <i>J</i><sub>1</sub> = 1 and horizontal bonds (3, −1), or equally (1, 1), the polynomial is 2(<i>u</i><sup>8</sup> + 6<i>u</i><sup>4</sup> + 1) with <i>u</i> = e<sup>−2<i>K</i></sup>. Its zeros <span style="white-space:nowrap"><i>u</i><sup>4</sup> = −3 ± 2√2</span> form two squares of different size with the same centre, which lie on no common circle.</p>
+<p class="lean">torus3_exact_poly, torus3_zeros_off_fisher_locus, torus3_zeros_not_on_eq41_circle, ising_2x2_exact_poly, ising_2x2_zeros_not_on_unit_circle, ising_2x2_zeros_not_on_any_circle_or_line</p>
+</div>
+
+<div class="entry">
+<h3>10. Real eigenvalues leave no zero off the critical line (p. 28, repeated on p. 35–36)</h3>
+<p>Let <i>H</i> be diagonal with entries ±1, ±2, …, and let the zero set be ½ ± i<i>m</i> (<i>m</i> = 1, 2, …) together with ¾ and ¼. All eigenvalues are real, every ½ + i<i>E</i> is a zero, there are zeros on the line at arbitrary height, and the set is symmetric under <i>s</i> → 1 − <i>s</i> and under conjugation. Still ¾ is off the line. The premise that is missing is that every zero comes from an eigenvalue, which is what Theorem 5 sets out to prove. P. 36 also takes a single critical line from Theorem 4, which rests on statements 7 to 9.</p>
+<p class="lean">selfadjoint_hardy_symmetry_not_imply_RH</p>
+</div>
+
+<h2>How the statements were checked</h2>
+<p>The package contains 34 main theorems in Lean 4.37.1 without external libraries, and 16 queries for the solver Z3 5.5.0 that test statements 1, 4, 8 and 9 again for wider parameter ranges and further lattices. No proof uses <code>sorry</code>, <code>native_decide</code> or an added axiom. The whole package is accepted by the six proof checkers bundled with Lean, run in a sandbox. Theorems about ordered fields cover the real numbers. The steps left to ordinary mathematics are the average over pairs in 4, Hardy's theorem in 6, and the existence of real or complex roots in 8 and 9.</p>
+<p>To repeat the check, install elan and <code>z3-solver==5.5.0.0</code>, clone the repository and run <code>bash scripts/verify.sh</code>. The range and conditions of every theorem are listed in <code>docs/lean_audit_report.md</code>. Corrections are welcome as issues in the repository.</p>
+</body>
+</html>

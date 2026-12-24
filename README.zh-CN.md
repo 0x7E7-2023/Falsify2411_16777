@@ -42,7 +42,7 @@ bash scripts/verify.sh --no-z3    # 没有 Z3 时，只查 Lean 部分，结果�
 
 在 Linux 上，`lake check --paranoid`（需要 bubblewrap）还会用 Lean 4.37.1 自带的六个内核重放全部声明。CI 每次推送都从头运行这两项检查。
 
-每条定理对应论文哪一页、哪个式子，以及成立条件，见 [docs/lean_audit_report.md](docs/lean_audit_report.md)。
+每条定理对应论文哪一页、哪个式子，以及成立条件，见 [docs/lean_audit_report.md](docs/lean_audit_report.md)。[最新 Release](https://github.com/0x7E7-2023/Falsify2411_16777/releases/latest) 附有一份三页的英文报告，每处断言都给出可以手算核对的论证。
 
 ## 目录
 
@@ -52,6 +52,7 @@ Falsify2411_16777/AxiomAudit.lean    公理审计
 smt/                                 16 份 QF_NRA 查询与 SHA256SUMS
 scripts/verify.sh                    一键检查
 docs/falsification_summary_zh.md     按论文章节列出被否定的断言
+docs/report.html                     PDF 报告的源文件
 docs/lean_audit_report.md            逐条定理的条件与审计结果
 ```
 

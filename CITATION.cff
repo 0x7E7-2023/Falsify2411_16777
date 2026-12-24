@@ -3,6 +3,7 @@ message: If you use this package, please cite it as below.
 type: software
 title: "Falsify2411_16777: Lean 4 refutations of statements in arXiv:2411.16777v4"
 version: 1.1.1
+date-released: 2026-12-25
 license: MIT
 repository-code: https://github.com/0x7E7-2023/Falsify2411_16777
 authors:

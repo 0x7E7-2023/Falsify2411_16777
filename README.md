@@ -27,7 +27,7 @@ The package contains 34 theorems in core Lean 4 (no Mathlib, no `sorry`, only th
 | p. 35: this does not depend on lattice size or periodicity | No zero of the 3×3 torus is on the circle of Eq. (41), and the zeros of the 2×2 torus are on no common circle | 9 |
 | p. 28, 36: real eigenvalues leave no zero off the critical line | A model with real eigenvalues, zeros arbitrarily high on the line and both symmetries of ζ has a zero at s = 3/4 | 10 |
 
-The page, equation, range and conditions of every theorem are listed in [docs/lean_audit_report.md](docs/lean_audit_report.md).
+The page, equation, range and conditions of every theorem are listed in [docs/lean_audit_report.md](docs/lean_audit_report.md). A three-page report with a hand-checkable argument for each statement is attached to the [latest release](https://github.com/0x7E7-2023/Falsify2411_16777/releases/latest).
 
 ## Reproducing the check
 
@@ -58,6 +58,7 @@ Falsify2411_16777/AxiomAudit.lean    axiom audit
 smt/                                 16 QF_NRA queries and SHA256SUMS
 scripts/verify.sh                    one-command check
 docs/lean_audit_report.md            range and conditions of every theorem
+docs/report.html                     source of the PDF report
 docs/falsification_summary_zh.md     refuted statements by section of the paper (Chinese)
 ```
 
