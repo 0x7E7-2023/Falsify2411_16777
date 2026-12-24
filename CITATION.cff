@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this package, please cite it as below.
+type: software
+title: "Falsify2411_16777: Lean 4 refutations of statements in arXiv:2411.16777v4"
+version: 1.1.1
+license: MIT
+repository-code: https://github.com/0x7E7-2023/Falsify2411_16777
+authors:
+  - name: Falsify2411_16777 Contributors
+keywords:
+  - Lean 4
+  - formal verification
+  - Ising model
+  - Fisher zeros
+  - Riemann zeta function
+references:
+  - type: article
+    title: >-
+      Equivalence between the zero distributions of the Riemann zeta function and a
+      two-dimensional Ising model with randomly distributed competing interactions
+    authors:
+      - family-names: Zhang
+        given-names: Zhidong
+    journal: Physics Letters A
+    volume: 591
+    year: 2026
+    start: 131910
+    url: https://arxiv.org/abs/2411.16777v4

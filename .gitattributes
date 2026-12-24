@@ -1,0 +1,4 @@
+* text=auto eol=lf
+smt/*.smt2 linguist-generated=true
+smt/cert5d_3x3_no_generalized_circle.smt2 linguist-generated=false
+smt/cert5d_3x3_off_axis_root.smt2 linguist-generated=false

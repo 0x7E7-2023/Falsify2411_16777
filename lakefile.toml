@@ -1,0 +1,7 @@
+name = "Falsify2411_16777"
+version = "1.1.1"
+defaultTargets = ["Falsify2411_16777"]
+description = "Lean 4 refutations of claims in Zhidong Zhang, arXiv:2411.16777v4 (Phys. Lett. A 591 (2026) 131910)"
+
+[[lean_lib]]
+name = "Falsify2411_16777"

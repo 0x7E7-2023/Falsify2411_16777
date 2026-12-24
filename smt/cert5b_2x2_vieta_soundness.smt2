@@ -1,0 +1,46 @@
+; Query 5b (soundness): r1 + r2 = 1 + i and r1 r2 = 1 imply that r1 and r2 are roots of x^4 - 2x^3 + 4x^2 - 2x + 1.
+; unsat: the negation of the implication has no solution. Used by queries 5b and 5c.
+(set-logic QF_NRA)
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun a2 () Real)
+(declare-fun a1 () Real)
+(declare-fun b2 () Real)
+(declare-fun b1 () Real)
+(assert
+ (= (+ a1 a2) 1.0))
+(assert
+ (= (+ b1 b2) 1.0))
+(assert
+ (= (- (* a1 a2) (* b1 b2)) 1.0))
+(assert
+ (= (+ (* a1 b2) (* a2 b1)) 0.0))
+(assert
+ (let ((?x3129 (* 2.0 b2)))
+(let ((?x3366 (+ (* (- (* a2 a2) (* b2 b2)) b2) (* (+ (* a2 b2) (* b2 a2)) a2))))
+(let ((?x3372 (* b2 b2)))
+(let ((?x3066 (* a2 a2)))
+(let ((?x3163 (- ?x3066 ?x3372)))
+(let ((?x3369 (* b2 a2)))
+(let ((?x3370 (+ (* a2 b2) ?x3369)))
+(let ((?x3333 (+ (* ?x3163 ?x3370) (* ?x3370 ?x3163))))
+(let ((?x3130 (- (+ (- ?x3333 (* 2.0 ?x3366)) (* 4.0 ?x3370)) ?x3129)))
+(let ((?x3265 (* 2.0 a2)))
+(let ((?x3358 (- (* ?x3163 ?x3163) (* ?x3370 ?x3370))))
+(let ((?x3286 (+ (- ?x3358 (* 2.0 (- (* ?x3163 a2) (* ?x3370 b2)))) (* 4.0 ?x3163))))
+(let ((?x3213 (+ (- ?x3286 ?x3265) 1.0)))
+(let ((?x3338 (* 2.0 b1)))
+(let ((?x3037 (+ (* (- (* a1 a1) (* b1 b1)) b1) (* (+ (* a1 b1) (* b1 a1)) a1))))
+(let ((?x3288 (* b1 b1)))
+(let ((?x3198 (* a1 a1)))
+(let ((?x3319 (- ?x3198 ?x3288)))
+(let ((?x3209 (* a1 b1)))
+(let ((?x3275 (+ ?x3209 (* b1 a1))))
+(let ((?x3211 (+ (* ?x3319 ?x3275) (* ?x3275 ?x3319))))
+(let ((?x3040 (- (+ (- ?x3211 (* 2.0 ?x3037)) (* 4.0 ?x3275)) ?x3338)))
+(let ((?x3317 (* 2.0 a1)))
+(let ((?x3138 (- (* ?x3319 ?x3319) (* ?x3275 ?x3275))))
+(let ((?x3268 (+ (- ?x3138 (* 2.0 (- (* ?x3319 a1) (* ?x3275 b1)))) (* 4.0 ?x3319))))
+(let ((?x3116 (+ (- ?x3268 ?x3317) 1.0)))
+(or (and (distinct ?x3116 0.0) true) (and (distinct ?x3040 0.0) true) (and (distinct ?x3213 0.0) true) (and (distinct ?x3130 0.0) true)))))))))))))))))))))))))))))
+(check-sat)

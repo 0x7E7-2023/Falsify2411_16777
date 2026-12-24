@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Both jobs build from scratch: a verification run must not depend on cached artifacts.
+jobs:
+  verify:
+    name: Build, axiom audit, SMT queries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          use-github-cache: false
+      - name: Install Z3 5.5.0
+        run: |
+          python3 -m venv "$RUNNER_TEMP/z3"
+          "$RUNNER_TEMP/z3/bin/pip" install --disable-pip-version-check z3-solver==5.5.0.0
+          echo "$RUNNER_TEMP/z3/bin" >> "$GITHUB_PATH"
+      - name: Run scripts/verify.sh
+        run: bash scripts/verify.sh
+
+  kernels:
+    name: Replay with independent kernels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Allow the user namespaces that bubblewrap needs
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: lake check --paranoid (sandboxed)
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          lake-check: paranoid
